@@ -8,6 +8,12 @@ This repository is still a **front-end prototype**, not a production escrow or p
 
 Do not use this prototype to accept real users' money or represent that funds are held or protected. Before a real launch, get legal/compliance advice for the intended markets and use an appropriate regulated payment/escrow provider.
 
+## Notification setup (future backend stage)
+
+The intended notification recipient is `quanstechmacsolutions@gmail.com`. This address is not currently used by a server because no email provider or verified sender is configured. Do not expose an email-service API key in `NEXT_PUBLIC_*` variables or browser code.
+
+When the real backend is implemented, the notification service will send new-sign-up and deal-submission alerts to this verified recipient from a server-side route. Vercel environment variables and the email provider's secrets must remain private.
+
 ## Current features
 
 - Responsive landing page and navigation
