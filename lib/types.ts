@@ -14,6 +14,7 @@ export type Deal = {
   buyerName: string;
   sellerName: string;
   sellerEmail: string;
+  sellerPhone: string;
   amountMinor: number;
   currency: string;
   status: DealStatus;
@@ -30,10 +31,15 @@ export const statusLabels: Record<DealStatus, string> = {
   CANCELLED: "Cancelled"
 };
 
-export function formatMoney(amountMinor: number, currency = "USD") {
-  return new Intl.NumberFormat("en-US", {
+export function currencyFractionDigits(currency: string) {
+  return new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions().maximumFractionDigits;
+}
+
+export function formatMoney(amountMinor: number, currency = "GHS") {
+  const digits = currencyFractionDigits(currency);
+  return new Intl.NumberFormat("en-GH", {
     style: "currency",
     currency,
-    maximumFractionDigits: 2
-  }).format(amountMinor / 100);
+    maximumFractionDigits: digits
+  }).format(amountMinor / 10 ** digits);
 }

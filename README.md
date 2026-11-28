@@ -4,19 +4,19 @@ A responsive Next.js prototype for documenting buyer/seller agreements, tracking
 
 ## Important scope and safety note
 
-This repository currently contains a **front-end prototype**, not a production escrow or payment service. The dashboard uses sample data and browser `localStorage`; there is no authentication, server API, live database connection, email delivery, file upload, payment processing, fund custody, refund, or payout. Demo status buttons only change local sample data. The admin screen is informational and is not access-controlled.
+This repository is still a **front-end prototype**, not a production escrow or payment service. Deal records are saved in browser `localStorage`; currency selection and seller contact details are display/demo features only. There is no authentication, server persistence, email notification, payment processing, fund custody, refund, or payout. Admin analytics are not implemented or access-controlled.
 
 Do not use this prototype to accept real users' money or represent that funds are held or protected. Before a real launch, get legal/compliance advice for the intended markets and use an appropriate regulated payment/escrow provider.
 
-## Included
+## Current features
 
 - Responsive landing page and navigation
 - Demo dashboard with seeded agreement records
-- Create agreement form with basic client-side validation
+- Create agreement form with seller email, Ghana-format seller phone, and currency selection
+- Currency names/codes from the browser's `Intl` currency data, with GHS selected by default
 - Agreement detail page and local-only status controls
-- Demo dispute queue
-- Admin operations placeholder with clear non-production warnings
-- PostgreSQL Prisma schema for a future persistent backend
+- Demo dispute queue and informational admin placeholder
+- PostgreSQL Prisma schema groundwork (not connected to the UI)
 
 ## Run locally
 
@@ -29,29 +29,12 @@ npm run dev
 
 Open <http://localhost:3000>. No database or payment credentials are required for the front-end prototype.
 
-## Database groundwork (not connected to the UI yet)
+## Planned backend stages
 
-Copy `.env.example` to `.env.local`, configure `DATABASE_URL` for a PostgreSQL database, then run:
+1. Select the auth and database provider; add account signup/sign-in and roles.
+2. Move agreements and disputes from browser storage to authenticated server-side database operations.
+3. Add protected admin analytics and an audit log.
+4. Configure a server-side email provider and verified notification address for new deal submissions. Keep API keys in Vercel Environment Variables, not source code.
+5. Select and verify a suitably licensed payment/escrow provider for Ghana and international markets before accepting money.
 
-```bash
-npx prisma generate
-npx prisma validate
-npx prisma db push
-```
-
-The current UI does not read or write this database. Never commit `.env.local` or secrets.
-
-## Checks
-
-```bash
-npm run typecheck
-npm run build
-```
-
-## Suggested next implementation stages
-
-1. Add server-side authentication, verified identities, roles, and authorization checks.
-2. Implement database-backed deal actions and audit records with tested state transitions.
-3. Add secure delivery evidence and notifications.
-4. Design and review an appropriate payment-provider integration and dispute policy before enabling any real-money workflow.
-5. Add automated tests, monitoring, backups, privacy disclosures, terms, and deployment configuration.
+The currency selector is for recording the agreed denomination only. It does not convert currency or indicate that the app can accept payments in that currency.

@@ -1,6 +1,7 @@
 import type { Deal, DealStatus } from "@/lib/types";
 
-const STORAGE_KEY = "iescrow-demo-deals-v1";
+// v3 starts fresh demo data for seller email + phone and multi-currency support.
+const STORAGE_KEY = "iescrow-demo-deals-v3";
 
 export const starterDeals: Deal[] = [
   {
@@ -10,8 +11,9 @@ export const starterDeals: Deal[] = [
     buyerName: "Jordan Lee",
     sellerName: "Avery Studio",
     sellerEmail: "avery@example.test",
+    sellerPhone: "+233 20 000 0001",
     amountMinor: 85000,
-    currency: "USD",
+    currency: "GHS",
     status: "IN_PROGRESS",
     createdAt: "2026-11-12T10:00:00.000Z"
   },
@@ -22,8 +24,9 @@ export const starterDeals: Deal[] = [
     buyerName: "Jordan Lee",
     sellerName: "Morgan Reed",
     sellerEmail: "morgan@example.test",
+    sellerPhone: "+233 24 000 0002",
     amountMinor: 120000,
-    currency: "USD",
+    currency: "GHS",
     status: "DELIVERED",
     createdAt: "2026-11-10T10:00:00.000Z"
   },
@@ -34,8 +37,9 @@ export const starterDeals: Deal[] = [
     buyerName: "Jordan Lee",
     sellerName: "Taylor Writes",
     sellerEmail: "taylor@example.test",
+    sellerPhone: "+233 55 000 0003",
     amountMinor: 32000,
-    currency: "USD",
+    currency: "GHS",
     status: "AWAITING_SELLER",
     createdAt: "2026-11-08T10:00:00.000Z"
   }
@@ -52,9 +56,7 @@ export function readDeals(): Deal[] {
 }
 
 export function saveDeals(deals: Deal[]) {
-  if (typeof window !== "undefined") {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(deals));
-  }
+  if (typeof window !== "undefined") window.localStorage.setItem(STORAGE_KEY, JSON.stringify(deals));
 }
 
 export function addDeal(deal: Deal) {
