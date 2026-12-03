@@ -31,8 +31,10 @@ export const statusLabels: Record<DealStatus, string> = {
   CANCELLED: "Cancelled"
 };
 
-export function currencyFractionDigits(currency: string) {
-  return new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions().maximumFractionDigits;
+export function currencyFractionDigits(currency: string): number {
+  return new Intl.NumberFormat("en", { style: "currency", currency })
+    .resolvedOptions()
+    .maximumFractionDigits ?? 2;
 }
 
 export function formatMoney(amountMinor: number, currency = "GHS") {
