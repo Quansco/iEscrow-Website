@@ -3,10 +3,11 @@ import Link from "next/link";
 import "./globals.css";
 import "./home-enhancements.css";
 import "./conversation.css";
+import "./business-case.css";
 
 export const metadata: Metadata = {
-  title: "iEscrow — Clear agreements, confident transactions",
-  description: "A welcoming workspace prototype for buyers and sellers to document agreements, follow progress, and keep important updates together. No payments are processed."
+  title: "iEscrow — Buy with confidence. Sell with clarity.",
+  description: "Explore iEscrow's proposed trust platform for Ghana's online transactions. This prototype documents demo agreements only; payment protection is not live."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -22,7 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/dashboard">Dashboard</Link>
             <Link href="/disputes">Disputes</Link>
           </nav>
-          <Link className="button button-small" href="/deals/new">Create a deal <span aria-hidden="true">↗</span></Link>
+          <Link className="button button-small" href="/deals/new">Try demo <span aria-hidden="true">↗</span></Link>
         </header>
         <main>{children}</main>
         <footer className="site-footer"><span>© 2026 iEscrow prototype</span><span>Supported by Elnux Solutions · MyBigMove · Quansco Limited</span></footer>
