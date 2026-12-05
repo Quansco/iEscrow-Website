@@ -2,19 +2,32 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { readDeals, updateDealStatus } from "@/lib/demo-store";
+import { readDeals } from "@/lib/demo-store";
+import { markConcernReviewed, readConcerns } from "@/lib/demo-conversation";
+import type { DemoConcern } from "@/lib/demo-conversation";
 import type { Deal } from "@/lib/types";
 import { formatMoney, statusLabels } from "@/lib/types";
 
 export default function DisputesPage() {
   const [deals, setDeals] = useState<Deal[]>([]);
-  useEffect(() => setDeals(readDeals().filter((deal) => deal.status === "DISPUTED")), []);
-  function openDispute(id: string) {
-    setDeals(updateDealStatus(id, "DISPUTED").filter((deal) => deal.status === "DISPUTED"));
+  const [concerns, setConcerns] = useState<DemoConcern[]>([]);
+  useEffect(() => {
+    setDeals(readDeals());
+    setConcerns(readConcerns());
+  }, []);
+
+  function reviewConcern(id: string) {
+    setConcerns(markConcernReviewed(id));
   }
-  return <div className="container page-wrap"><span className="eyebrow">Resolution center</span><h1 className="page-title">Disputes and concerns</h1><p className="page-subtitle">Keep disagreements documented alongside the original agreement.</p>
-    <div className="notice">Dispute handling here is a visual prototype only. It does not provide legal mediation or decide who is entitled to money.</div>
-    {deals.length ? <div className="dispute-grid">{deals.map((deal) => <article className="case-card" key={deal.id}><span className={`pill status-${deal.status}`}>{statusLabels[deal.status]}</span><h3>{deal.title}</h3><p>{deal.buyerName} and {deal.sellerName} · {formatMoney(deal.amountMinor, deal.currency)}</p><Link className="text-link" href={`/deals/${deal.id}`}>Review agreement →</Link></article>)}</div> : <div className="card" style={{ marginTop: 24 }}><div className="empty-state"><div className="feature-icon" style={{ margin: "0 auto" }}>✓</div><h3>No open demo disputes</h3><p>Agreements flagged for a concern will appear here.</p><Link className="text-link" href="/dashboard">Return to dashboard →</Link></div></div>}
-    <section className="card" style={{ marginTop: 22 }}><h2 style={{ fontSize: 15, marginTop: 0 }}>Create a sample dispute</h2><p className="muted" style={{ fontSize: 12 }}>Select an active agreement to add it to this local demo queue.</p><div className="table-scroll"><table><thead><tr><th>Agreement</th><th>Status</th><th>Action</th></tr></thead><tbody>{readDeals().filter((deal) => !["COMPLETED", "CANCELLED", "DISPUTED"].includes(deal.status)).map((deal) => <tr key={deal.id}><td>{deal.title}</td><td><span className={`pill status-${deal.status}`}>{statusLabels[deal.status]}</span></td><td><button className="button button-quiet" onClick={() => openDispute(deal.id)}>Flag concern</button></td></tr>)}</tbody></table></div></section>
+
+  return <div className="container page-wrap"><span className="eyebrow">Moderator demo</span><h1 className="page-title">Disputes and concerns</h1><p className="page-subtitle">Review demo reports and keep the conversation focused on the written agreement.</p>
+    <div className="notice">Front-end simulation only. This queue is stored in this browser, is not shared with real users, and does not provide legal mediation or decide who is entitled to money.</div>
+    <section className="card moderator-card"><div className="moderator-heading"><div><h2>Concern reports</h2><p className="muted">Demo moderator view · no identity or owner access controls</p></div><span className="pill">{concerns.filter((item) => item.status === "OPEN").length} open</span></div>
+      {concerns.length ? <div className="moderator-list">{concerns.map((item) => <article className="moderator-item" key={item.id}><div className="moderator-item-top"><div><strong>{item.dealTitle}</strong><span>Raised by demo {item.raisedBy} · {new Date(item.createdAt).toLocaleString()}</span></div><span className={`pill ${item.status === "OPEN" ? "status-DISPUTED" : "status-COMPLETED"}`}>{item.status === "OPEN" ? "Needs review" : "Reviewed"}</span></div><p>{item.details}</p><div className="moderator-actions"><Link className="text-link" href={`/deals/${item.dealId}`}>Open agreement conversation →</Link>{item.status === "OPEN" && <button className="button button-quiet" type="button" onClick={() => reviewConcern(item.id)}>Mark reviewed</button>}</div></article>)}</div> : <div className="empty-state"><h3>No demo concerns yet</h3><p>Open a locally saved agreement, choose “Raise a concern,” and submit a sample report to see it here.</p><Link className="text-link" href="/dashboard">Go to the demo dashboard →</Link></div>}
+    </section>
+    <section className="card moderator-card"><div className="moderator-heading"><div><h2>Agreements flagged for discussion</h2><p className="muted">Local demo agreements currently marked disputed</p></div></div>
+      {deals.filter((deal) => deal.status === "DISPUTED").length ? <div className="dispute-grid">{deals.filter((deal) => deal.status === "DISPUTED").map((deal) => <article className="case-card" key={deal.id}><span className={`pill status-${deal.status}`}>{statusLabels[deal.status]}</span><h3>{deal.title}</h3><p>{deal.buyerName} and {deal.sellerName} · {formatMoney(deal.amountMinor, deal.currency)}</p><Link className="text-link" href={`/deals/${deal.id}`}>Review demo agreement →</Link></article>)}</div> : <p className="muted">No agreements have been flagged using the demo status controls.</p>}
+    </section>
+    <section className="card moderator-card"><h2>What this prototype does not do</h2><p className="muted">There is no real-time chat, cross-device message delivery, moderator authentication, secure case management, or payment/fund handling. Do not enter sensitive information or use this as a real dispute service.</p></section>
   </div>;
 }

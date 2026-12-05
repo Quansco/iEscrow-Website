@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import "./home-enhancements.css";
+import "./conversation.css";
 
 export const metadata: Metadata = {
   title: "iEscrow — Clear agreements, confident transactions",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/#how-it-works">How it works</Link>
             <Link href="/learn">Learn &amp; play</Link>
             <Link href="/dashboard">Dashboard</Link>
+            <Link href="/disputes">Disputes</Link>
           </nav>
           <Link className="button button-small" href="/deals/new">Create a deal <span aria-hidden="true">↗</span></Link>
         </header>
